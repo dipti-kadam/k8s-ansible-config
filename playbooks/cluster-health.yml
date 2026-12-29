@@ -35,6 +35,9 @@
       ansible.builtin.command: helm list -n staging
       register: helm_status
       changed_when: false
+      retries: 3
+      delay: 10
+      until: helm_status.rc == 0
 
     - name: Display Helm release status
       ansible.builtin.debug:
