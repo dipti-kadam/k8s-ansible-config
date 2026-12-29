@@ -1,0 +1,41 @@
+---
+- name: Kubernetes Cluster Health Check
+  hosts: local
+  gather_facts: false
+
+  tasks:
+    - name: Check Kubernetes cluster connectivity
+      ansible.builtin.command: kubectl cluster-info
+      register: cluster_info
+      changed_when: false
+
+    - name: Display Kubernetes cluster information
+      ansible.builtin.debug:
+        var: cluster_info.stdout
+
+    - name: Check Kubernetes nodes
+      ansible.builtin.command: kubectl get nodes
+      register: node_status
+      changed_when: false
+
+    - name: Display Kubernetes node status
+      ansible.builtin.debug:
+        var: node_status.stdout
+
+    - name: Check staging namespace pods
+      ansible.builtin.command: kubectl get pods -n staging
+      register: pod_status
+      changed_when: false
+
+    - name: Display staging pod status
+      ansible.builtin.debug:
+        var: pod_status.stdout
+
+    - name: Check Helm releases in staging
+      ansible.builtin.command: helm list -n staging
+      register: helm_status
+      changed_when: false
+
+    - name: Display Helm release status
+      ansible.builtin.debug:
+        var: helm_status.stdout
